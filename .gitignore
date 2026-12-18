@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-dist/
+examples/.build/
+examples/data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+npm-debug.log*
+
+BATCH-DONE.md
+HANDOVER-LOCAL.md

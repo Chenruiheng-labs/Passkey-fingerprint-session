@@ -1,0 +1,64 @@
+{
+  "name": "passkey-fingerprint-session",
+  "version": "1.0.0",
+  "description": "Framework-agnostic WebAuthn passkey authentication and secure cookie sessions for TypeScript apps",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chenruiheng-labs/Passkey-fingerprint-session.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./express": {
+      "types": "./dist/express.d.ts",
+      "import": "./dist/express.js"
+    },
+    "./sqlite": {
+      "types": "./dist/sqlite-store.d.ts",
+      "import": "./dist/sqlite-store.js"
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"for (const p of ['dist','test-dist','examples/.build']) require('node:fs').rmSync(p,{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json && esbuild src/client.ts --bundle --platform=browser --format=esm --target=es2022 --outfile=examples/.build/client.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "example": "npm run build && node --env-file=.env --import tsx examples/server.ts"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1"
+  },
+  "peerDependencies": {
+    "express": ">=5.0.0 <6"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  }
+}

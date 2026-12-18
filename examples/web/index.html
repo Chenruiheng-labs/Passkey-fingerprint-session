@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Passkey session demo</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; --border: color-mix(in srgb, CanvasText 20%, transparent); }
+      body { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+      h1, h2 { line-height: 1.2; }
+      main { display: grid; gap: 18px; }
+      section { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+      form, .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+      label { display: grid; gap: 4px; flex: 1 1 180px; }
+      input, button { font: inherit; padding: 8px 10px; }
+      button { cursor: pointer; }
+      button:disabled { cursor: not-allowed; opacity: .55; }
+      #status { min-height: 1.5em; padding: 10px 12px; border-left: 3px solid #687486; background: color-mix(in srgb, CanvasText 5%, Canvas); }
+      #account[hidden], #credential-list:empty { display: none; }
+      .credential { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-top: 1px solid var(--border); padding: 10px 0; }
+      .muted { opacity: .75; }
+      code { overflow-wrap: anywhere; }
+      @media (max-width: 520px) { body { margin-top: 20px; } section { padding: 12px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Passkey session demo</h1>
+      <p>Register and sign in with a device passkey. The operating system may ask for fingerprint, face, or device PIN verification.</p>
+      <p id="support" class="muted">Checking WebAuthn support…</p>
+    </header>
+    <main>
+      <p id="status" role="status" aria-live="polite">Ready.</p>
+      <section>
+        <h2>Create account</h2>
+        <form id="register-form">
+          <label>Username<input name="username" minlength="3" maxlength="64" autocomplete="username" required></label>
+          <label>Display name<input name="displayName" maxlength="80" autocomplete="name" required></label>
+          <button type="submit">Create passkey account</button>
+        </form>
+      </section>
+      <section>
+        <h2>Sign in</h2>
+        <form id="login-form">
+          <label>Username <span class="muted">(optional for discoverable passkeys)</span><input name="username" autocomplete="username webauthn"></label>
+          <button type="submit">Sign in with passkey</button>
+        </form>
+      </section>
+      <section id="account" hidden>
+        <h2>Session</h2>
+        <p id="account-name"></p>
+        <p id="session-expiry" class="muted"></p>
+        <div class="actions">
+          <button id="refresh-session" type="button">Refresh session</button>
+          <button id="logout" type="button">Sign out</button>
+          <button id="logout-all" type="button">Sign out all sessions</button>
+          <button id="add-credential" type="button">Add this device</button>
+        </div>
+      </section>
+      <section id="credentials-section" hidden>
+        <h2>Registered devices</h2>
+        <div id="credential-list"></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
